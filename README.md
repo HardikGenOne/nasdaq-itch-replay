@@ -33,6 +33,8 @@ gzip -dc S101819-v50.txt.gz | build/itch-replay replay - AAPL > build/aapl-quote
 
 `verify` compares best quotes, active order counts, touched orders, and touched price levels after each selected update. Both books share price-level logic, so independent fixture tests assert the expected quote sequence. The CLI accepts optional positional arguments for maximum active orders (default 131,072) and input frame limit. For a complete recording, look for `stop=eof end_of_messages=yes` in the summary.
 
+On the complete October 18, 2019 recording, the verifier read **302,347,067 feed frames** and both books agreed after all **1,658,958 AAPL order updates**. The active book peaked at 27,814 orders and finished empty. The gzip integrity check and the ITCH end-of-messages check both passed.
+
 ## Design
 
 - **Decode.** Read the two-byte network-order frame length and expose the payload through `std::span`. Resolve the selected symbol from the stock directory. Decode displayed-order adds, executions, cancellations, deletes, and replacements per the [Nasdaq protocol specification](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification_5.0.pdf). Trade-only and administrative messages leave the book unchanged.
