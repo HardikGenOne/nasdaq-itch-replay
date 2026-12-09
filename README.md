@@ -1,5 +1,7 @@
 # Nasdaq ITCH Replay
 
+[![Build and test](https://github.com/HardikGenOne/nasdaq-itch-replay/actions/workflows/test.yml/badge.svg)](https://github.com/HardikGenOne/nasdaq-itch-replay/actions/workflows/test.yml)
+
 A single-threaded C++20 market data replay engine. It reads Nasdaq TotalView-ITCH 5.0 binary recordings, reconstructs the displayed order book for one symbol, and emits best bid and offer changes as CSV.
 
 ```text

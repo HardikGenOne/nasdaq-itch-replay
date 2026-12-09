@@ -25,5 +25,6 @@ The flat index improved median throughput in both workloads. At 8,192 active ord
 - Each case runs an untimed warmup, a throughput pass timed as one batch, and a separate per-event latency pass, each with a fresh book. Both timed passes check the output checksum. Latency includes clock-reading overhead and reports nearest-rank percentiles. The stream runs back-to-back.
 
 ```sh
+mkdir -p build
 python3 benchmarks/run.py > build/benchmark-runs.csv
 ```

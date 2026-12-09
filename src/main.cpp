@@ -227,6 +227,8 @@ void benchmark(std::istream& input, std::string_view symbol, std::size_t capacit
 
 int main(int argc, char** argv) {
     try {
+        std::ios::sync_with_stdio(false);
+        std::cin.tie(nullptr);
         if (argc < 4 || argc > 6) {
             std::cerr << "usage: itch-replay replay|verify FILE|- SYMBOL [CAPACITY] [FRAME_LIMIT]\n"
                       << "       itch-replay bench FILE|- SYMBOL [CAPACITY]\n";
@@ -251,7 +253,7 @@ int main(int argc, char** argv) {
         } else {
             throw std::invalid_argument("invalid command or argument count");
         }
-        if (!std::cout) {
+        if (!std::cout.flush()) {
             throw std::runtime_error("output write failed");
         }
         return 0;

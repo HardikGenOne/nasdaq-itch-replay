@@ -54,6 +54,25 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(b"peak_active_orders=127 final_active_orders=127", result.stderr)
 
+    def test_large_level_and_same_price_replace(self):
+        maximum = (1 << 32) - 1
+        data = b"".join([
+            directory(),
+            add(0, b"B", maximum, 10_000, timestamp=2),
+            add(2, b"B", maximum, 10_000, timestamp=3),
+            frame("U", struct.pack(">QQII", 0, 3, maximum, 10_000), timestamp=4),
+            frame("D", struct.pack(">Q", 2), timestamp=5),
+        ])
+        result = run("replay", data, "DEMO", "2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.decode().splitlines()[1:], [
+            "2,10000,4294967295,,",
+            "3,10000,8589934590,,",
+            "5,10000,4294967295,,",
+        ])
+        verified = run("verify", data, "DEMO", "2")
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+
     def test_benchmark_checksums_agree(self):
         result = run("bench", demo(), "DEMO", "4")
         self.assertEqual(result.returncode, 0, result.stderr)
